@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Estudiantes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-user-graduate"></i> Gestor de Estudiantes</h1>
+            <p class="subtitle">Sistema CRUD - Node.js + MongoDB</p>
+        </header>
+
+        <div id="message" class="message"></div>
+
+        <main>
+            <!-- Formulario -->
+            <section class="card">
+                <h2 id="formTitle"><i class="fas fa-user-plus"></i> Nuevo Estudiante</h2>
+                <form id="estudianteForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" placeholder="Ej: Juan Pérez">
+                        <div id="nombreError" class="error"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" placeholder="estudiante@universidad.edu">
+                            <div id="emailError" class="error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edad">Edad *</label>
+                            <input type="number" id="edad" placeholder="15-80" min="15" max="80">
+                            <div id="edadError" class="error"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="matricula">Matrícula *</label>
+                            <input type="text" id="matricula" placeholder="Ej: ING2023001">
+                            <div id="matriculaError" class="error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="carrera">Carrera *</label>
+                            <select id="carrera">
+                                <option value="">Seleccionar</option>
+                                <option value="Ingeniería">Ingeniería</option>
+                                <option value="Medicina">Medicina</option>
+                                <option value="Derecho">Derecho</option>
+                                <option value="Administración">Administración</option>
+                                <option value="Arquitectura">Arquitectura</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                            <div id="carreraError" class="error"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="semestre">Semestre *</label>
+                            <select id="semestre">
+                                <option value="">Seleccionar</option>
+                                <option value="1">1° Semestre</option>
+                                <option value="2">2° Semestre</option>
+                                <option value="3">3° Semestre</option>
+                                <option value="4">4° Semestre</option>
+                                <option value="5">5° Semestre</option>
+                                <option value="6">6° Semestre</option>
+                                <option value="7">7° Semestre</option>
+                                <option value="8">8° Semestre</option>
+                                <option value="9">9° Semestre</option>
+                                <option value="10">10° Semestre</option>
+                            </select>
+                            <div id="semestreError" class="error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="promedio">Promedio *</label>
+                            <input type="number" id="promedio" placeholder="0.0 - 10.0" step="0.1" min="0" max="10">
+                            <div id="promedioError" class="error"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activo">Estado</label>
+                        <select id="activo">
+                            <option value="true">Activo</option>
+                            <option value="false">Inactivo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="fas fa-save"></i> Guardar
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Lista de Estudiantes -->
+            <section class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-list"></i> Estudiantes Registrados</h2>
+                    <div class="controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Buscar...">
+                        </div>
+                        <span class="counter" id="counter">0 estudiantes</span>
+                    </div>
+                </div>
+
+                <div id="loader" class="loader">
+                    <div class="spinner"></div>
+                    <p>Cargando...</p>
+                </div>
+
+                <div class="table-container">
+                    <table id="estudiantesTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Matrícula</th>
+                                <th>Carrera</th>
+                                <th>Promedio</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="estudiantesBody">
+                            <!-- Datos cargados dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="no-data" id="noData">
+                    <i class="fas fa-user-graduate"></i>
+                    <p>No hay estudiantes registrados</p>
+                    <p class="hint">Comienza agregando un estudiante usando el formulario</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2024 - Sistema CRUD de Estudiantes</p>
+            <p class="tech">Node.js | Express | MongoDB | JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
